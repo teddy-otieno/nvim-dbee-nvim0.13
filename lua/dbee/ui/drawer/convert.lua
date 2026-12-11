@@ -364,8 +364,9 @@ local function modified_suffix(bufnr, refresh)
     suffix = " ●"
   end
 
-  utils.create_singleton_autocmd({ "BufModifiedSet" }, {
+  utils.create_singleton_autocmd({ "OptionSet" }, {
     buffer = bufnr,
+    pattern = "modified",
     callback = refresh,
   })
 
